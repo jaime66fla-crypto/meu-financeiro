@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Organize suas finanças pessoais com o PoupeMais. Acompanhe receitas, despesas e o saldo de cada mês.">
-  <meta name="theme-color" content="#0c0f12">
+  <meta name="theme-color" content="#080817">
   <title>PoupeMais · Controle financeiro pessoal</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=dark-20261217">
@@ -21,6 +21,34 @@
 #login-error{color:#ff9baa;font-size:.9rem;margin-top:12px}
 #login-error:empty{display:none}
 #logout{margin-left:auto}
+</style>
+<style>
+@media (forced-colors:none) {
+:root{--accent:#48f5ff;--accent-dark:#a6fbff;--border:#39355c;--muted:#b5b5d1;background:#080817;color:#f3f4ff}
+body{min-height:100vh;background:radial-gradient(ellipse at 82% 0%,#771eff29,transparent 55%),linear-gradient(#777aff09 1px,transparent 1px),linear-gradient(90deg,#777aff09 1px,transparent 1px);background-size:auto,36px 36px,36px 36px}
+#login{background:radial-gradient(ellipse at 15% 85%,#00eaff14,transparent 48%)}
+.app-bar,aside{background:#0d0d20}
+.app-bar,#gate{border-image:linear-gradient(90deg,var(--accent),#995fff,#ff55bf) 1}
+.app-bar{border-width:0 0 2px;border-style:solid}
+#gate{border-radius:0;box-shadow:0 20px 80px #0009,0 0 34px #804aff22}
+.panel,dialog,.cards article{background:#121228;border-radius:6px;color:#f3f4ff}
+.cards article{--tone:var(--accent);border-top:2px solid var(--tone);background:linear-gradient(130deg,#191935,#101024)}
+.cards article.balance{background:linear-gradient(115deg,#103343,#12152e);border-color:#246174;border-top-color:var(--accent)}
+.cards article:nth-child(2){--tone:#57ffb5;border-top-color:var(--tone)}
+.cards article:nth-child(3){--tone:#ff70af;border-top-color:var(--tone)}
+.cards article:nth-child(n) span:before{background:var(--tone);border-radius:1px;box-shadow:0 0 10px var(--tone)}
+.cards article:nth-child(n) strong{color:var(--tone);text-shadow:0 0 18px color-mix(in srgb,var(--tone) 22%,transparent)}
+.income{color:#57ffb5}.expense{color:#ff70af}
+.eyebrow,.nav-label,.app-label,.cards span{font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.09em;font-size:.8rem}
+.eyebrow:before{content:"// ";color:#ff70cf}
+button,.button,input,select,nav a,.brand-mark{border-radius:4px}
+input,select{background:#09091b;color:#f4f5ff}
+button,.button{background:#201f3d;color:#eef1ff}
+button:hover,.button:hover,nav a:hover,nav a:focus-visible,#notice{background:#19354a;color:var(--accent);border-color:var(--accent)}
+.brand-mark,button.primary{background:var(--accent);color:#051123;font-weight:700;box-shadow:0 0 16px #48f5ff29;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+button.primary:focus-visible{clip-path:none}
+:focus-visible{outline-color:var(--accent)}
+}
 </style>
 </head>
 <body class="locked">
