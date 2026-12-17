@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Organize suas finanças pessoais com o PoupeMais. Receitas, despesas e saldo do mês.">
-  <meta name="theme-color" content="#0c0f12">
+  <meta name="theme-color" content="#090a0c">
   <title>PoupeMais · Controle financeiro pessoal</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=dark-20261217">
@@ -53,9 +53,37 @@ nav a[aria-current]{box-shadow:inset 3px 0 var(--accent)}
 #curve footer{display:flex;justify-content:space-between;color:var(--muted);font:13px Consolas,monospace}
 @media(max-width:600px){#login{padding:18px;justify-items:center}header{background-position:66% center;box-shadow:inset 0 0 0 500px #07092155}.cards article{padding:16px}}
 @media(prefers-reduced-motion:no-preference){#curve polyline{stroke-dasharray:1;animation:trace .85s ease-out} @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.cards article{transition:transform .25s} @media(hover:hover){.cards article:hover{transform:translateY(-3px)}}}
+}</style><style>@media(forced-colors:none){
+:root{--accent:#ffce39;--accent-dark:#ffe694;--muted:#b2b5b9;--border:#35373a;background:#090a0c;color:#f5f4ee;--bat:url("data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20200%2090%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill%3D%22%2308090a%22%20d%3D%22M0%204Q42%205%2077%2019Q62%2037%2089%2032L93%2012L98%2021H102L107%2012L111%2032Q138%2037%20123%2019Q158%205%20200%204Q166%2023%20169%2054Q146%2043%20135%2065Q113%2054%20100%2088Q87%2054%2065%2065Q54%2043%2031%2054Q34%2023%200%204Z%22%2F%3E%3C%2Fsvg%3E")}
+body{background:radial-gradient(ellipse at 70% 0%,#25282c,transparent 65%),#090a0c}
+.app-bar,aside{background:#0d0e10;border-color:#303133}
+.brand-mark{font-size:0;background:var(--bat) center/85% auto no-repeat,var(--accent);width:48px;border-radius:50%;box-shadow:none}
+.brand{font-weight:800}
+header,#login{isolation:isolate;background:#101114;border-color:#434343;position:relative}
+header:before,#login:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#080909 0%,#10111399 42%,#0002),var(--city) center 52%/cover;filter:grayscale(1) contrast(1.15)}
+.signal{position:absolute;right:24%;top:42%;transform:translate(50%,-50%) rotate(-10deg);width:clamp(120px,16vw,230px);aspect-ratio:2;background:var(--bat) center/82% auto no-repeat,radial-gradient(ellipse,#fff3be,#ffcb33 68%,transparent 71%);filter:drop-shadow(0 0 22px #ffcc3966);z-index:-1}
+#login .signal{top:32%;width:26vw}
+header:after{background:var(--accent);width:68px;left:4%;height:3px}
+header h1,h2,#gate h1{font-family:Impact,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.035em;font-weight:400}
+header p{color:#ddd}
+.eyebrow:before{color:var(--accent)}
+.panel,dialog,#gate,.cards article:nth-child(n){background:linear-gradient(125deg,#1c1e21,#121315);border-radius:6px;color:#eee}
+.cards article:nth-child(2){--tone:#e3e8eb}
+.cards article:nth-child(3){--tone:#f5a181}
+.cards article:nth-child(n) strong{text-shadow:none}
+.cards article.balance{background:linear-gradient(115deg,#302a19,#171715)}
+.income{color:#e9edef}.expense{color:#f5a181}
+button.primary{background:var(--accent);color:#101010;border:0;box-shadow:none;border-radius:3px;font-weight:800}
+input,select,button:not(.primary),.button{background:#111214;color:#eee;border-radius:4px}
+nav a[aria-current],nav a:hover,nav a:focus-visible,#notice,button:not(.primary):hover,.button:hover{background:#322b18;color:var(--accent)}
+:focus-visible{outline-color:var(--accent)}
+#curve svg{background-image:linear-gradient(#ffffff17 1px,transparent 1px)}
+@media(min-width:801px){header{align-items:flex-end}header .signal{right:20%;top:31%;width:min(16vw,178px)}}
+@media(max-width:800px){header{display:block;box-shadow:none}header .signal{right:16%;top:25%;width:22vw}header p{max-width:65%}header h1{font-size:26px}#new{margin-top:14px}#login .signal{display:none}}
+@media(max-width:480px){header .signal{top:35px;right:15%;width:18vw}.eyebrow{max-width:75%;font-size:10px}header p{max-width:none}}
 }</style></head>
 <body class="locked">
-  <div id="login">
+  <div id="login"><i class="signal" aria-hidden="true"></i>
     <form class="panel" id="gate">
       <div class="brand"><span class="brand-mark" aria-hidden="true">PM</span> PoupeMais</div>
       <h1 id="login-title">Acesso local</h1>
@@ -85,7 +113,7 @@ nav a[aria-current]{box-shadow:inset 3px 0 var(--accent)}
       <div class="aside-note"><strong>Seus dados, com você.</strong>Os lançamentos são salvos neste navegador.</div>
     </aside>
     <main id="conteudo" tabindex="-1">
-      <header>
+      <header><i class="signal" aria-hidden="true"></i>
         <div>
           <div class="eyebrow">Controle financeiro pessoal</div>
           <h1>Visão geral</h1>
@@ -153,7 +181,7 @@ function drawMonth(rows,month){
  let total=0;
  const series=sums.map(v=>total+=v),lo=Math.min(0,...series),hi=Math.max(0,...series);
  const points=series.map((v,i)=>[i*800/(days-1),124-114*(v-lo)/(hi-lo||1)].join(',')).join(' ');
- panel.innerHTML='<h2>Saldo acumulado</h2><svg role="img" aria-label="Evolução diária do saldo no mês selecionado" viewBox="0 0 800 135" preserveAspectRatio="none"><defs><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#45faff" stop-opacity=".3"/><stop offset="1" stop-color="#8555fc" stop-opacity=".01"/></linearGradient></defs><polygon fill="url(#mist)" points="0,135 '+points+' 800,135"/><polyline pathLength="1" fill="none" stroke="#48f5ff" stroke-width="2.6" vector-effect="non-scaling-stroke" points="'+points+'"/></svg><footer><span>01</span><span>08</span><span>15</span><span>22</span><span>'+days+'</span></footer>';
+ panel.innerHTML='<h2>Saldo acumulado</h2><svg role="img" aria-label="Evolução diária do saldo no mês selecionado" viewBox="0 0 800 135" preserveAspectRatio="none"><defs><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#ffcf38" stop-opacity=".3"/><stop offset="1" stop-color="#b48214" stop-opacity=".01"/></linearGradient></defs><polygon fill="url(#mist)" points="0,135 '+points+' 800,135"/><polyline pathLength="1" fill="none" stroke="#ffce39" stroke-width="2.6" vector-effect="non-scaling-stroke" points="'+points+'"/></svg><footer><span>01</span><span>08</span><span>15</span><span>22</span><span>'+days+'</span></footer>';
 }
 </script>
 <script>'use strict';
