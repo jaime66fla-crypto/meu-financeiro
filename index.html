@@ -8,12 +8,38 @@
   <title>PoupeMais · Controle financeiro pessoal</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=dark-20261217">
+<style>
+.locked> :not(#login),body:not(.locked)>#login{display:none!important}
+#login{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:20px}
+#gate{width:min(100%,410px);margin:0;padding:clamp(22px,5vw,36px)}
+#gate .brand{margin-bottom:32px}
+#gate h1{font-size:1.65rem;line-height:1.2}
+#gate p{margin:10px 0 22px;font-size:.94rem}
+#gate label{display:block;margin-top:16px}
+#gate input,#enter{width:100%;min-height:46px}
+#enter{margin-top:22px}
+#login-error{color:#ff9baa;font-size:.9rem;margin-top:12px}
+#login-error:empty{display:none}
+#logout{margin-left:auto}
+</style>
 </head>
-<body>
+<body class="locked">
+  <div id="login">
+    <form class="panel" id="gate">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">PM</span> PoupeMais</div>
+      <h1 id="login-title">Acesso local</h1>
+      <p id="login-copy"></p>
+      <label>Senha<input type="password" id="password" required minlength="8" placeholder="Mínimo de 8 caracteres" autofocus></label>
+      <label id="confirm-label" hidden>Confirme sua senha<input type="password" id="repeat" autocomplete="new-password"></label>
+      <div id="login-error" role="status"></div>
+      <button class="primary" id="enter" disabled>Entrar</button>
+      <noscript>Ative o JavaScript para entrar.</noscript>
+    </form>
+  </div>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
   <div class="app-bar">
     <div class="brand"><span class="brand-mark" aria-hidden="true">PM</span> PoupeMais</div>
-    <span class="app-label">Finanças pessoais</span>
+    <span class="app-label">Finanças pessoais</span><button id="logout">Sair</button>
   </div>
   <div class="layout">
     <aside>
@@ -81,6 +107,6 @@
     </form>
   </dialog>
   <div id="notice" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="app-local.js"></script>
 </body>
 </html>
