@@ -131,7 +131,7 @@ main{padding:10px}
 </style></head>
 <body class="locked">
   <div id="login">
-    <form class="panel" id="gate">
+    <form novalidate class="panel" id="gate">
       <div class="brand"><span class="brand-mark" aria-hidden="true">PM</span> PoupeMais</div>
       <h1 id="login-title">Acesso local</h1>
       <p id="login-copy"></p>
@@ -199,17 +199,73 @@ main{padding:10px}
       <footer>PoupeMais · Controle financeiro pessoal</footer>
     </main>
   </div>
-  <dialog id="dialog" aria-labelledby="formTitle">
-    <form id="form">
+  <style>
+html:has(dialog[open]){overflow:hidden}
+body.locked>dialog[open]{display:block!important}
+dialog[open]{background:#18191b;color:#fafafa;border:1px solid #474747;border-top:2px solid #ffce39;border-radius:18px;padding:22px;margin:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#030303b8;backdrop-filter:blur(6px)}
+dialog .panel{margin:0;padding:0;border:none;background:none}
+dialog h2,dialog .panel h2{font:700 22px/1.25 "Segoe UI",sans-serif;text-transform:none;letter-spacing:-.03em}
+dialog .section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+dialog button,.pick{min-height:46px}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-size:16px;font-weight:500}
+.pick:after{content:"⌄";color:#ffce39}
+form .pick{width:100%;margin-top:6px}
+#choice{width:min(420px,96vw)}
+#options{display:grid;gap:8px}
+#options button{text-align:left}
+#options .selected{background:#ffce39;color:#151515;border-color:#ffce39}
+#options .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#options .days{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#options .grid>*{text-align:center;padding:0;min-width:0;font-size:14px}
+#options .days button{min-height:40px}
+#options .days span{color:#ccc;padding:8px 0}
+.stepper,.decision{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+.decision button{flex:1}
+#message p{margin:16px 0 24px;color:#dedede;overflow-wrap:anywhere}
+#message .danger{background:#ffac90;color:#1b0c05}
+#dados{display:none}
+dialog #dados{display:block}
+#screen{width:min(780px,96vw)}
+#screen #lancamentos-title,#screen #dados-title{display:none}
+#screen #filterPick{width:100%}
+#screen .actions{margin-top:20px}
+#formError{color:#ffac90}
+#formError:empty{display:none}
+#launchList{width:100%;margin-top:16px;color:var(--accent)}
+#listAdd{display:none}#screen #listAdd{display:block;width:100%;margin:14px 0}main #list>.entry:nth-child(n+4){display:none}
+@media(prefers-reduced-motion:no-preference){
+dialog[open]{animation:rise .22s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}}
+@media(max-width:800px){
+body:not(.locked) aside{position:fixed;inset:auto 0 0;z-index:10;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #414141;background:#101112}
+aside nav{display:grid;grid-template-columns:repeat(3,1fr)}
+aside nav a{display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;font-size:12px;padding:5px 0}
+aside nav .nav-symbol{display:block;font-size:20px;line-height:1.1;color:inherit}
+aside nav a[aria-current]{box-shadow:none;background:#332d1a}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+dialog[open],#choice[open],#screen[open]{width:100%;max-width:100%;max-height:94dvh;margin:auto 0 0;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+dialog[open]:before{content:"";display:block;background:#646464;width:42px;height:4px;margin:0 auto 16px;border-radius:4px}
+#screen[open]{height:92dvh}
+#screen>.section-head{position:sticky;top:-18px;background:#18191b;z-index:2;padding:10px 0}
+#resumo .section-head{flex-wrap:wrap}
+#monthPick{padding:8px;font-size:14px;gap:5px}
+#filterPick{width:100%}
+}
+</style>
+<dialog id="screen" aria-labelledby="screenTitle"><div class="section-head"><h2 id="screenTitle"></h2><button aria-label="Voltar" onclick="this.closest('dialog').close()">✕</button></div></dialog>
+<dialog id="choice" aria-labelledby="choiceTitle"><div class="section-head"><h2 id="choiceTitle"></h2><button aria-label="Fechar" onclick="this.closest('dialog').close()">✕</button></div><div id="options"></div></dialog>
+<dialog id="message" aria-labelledby="msgTitle" aria-describedby="msgBody"><h2 id="msgTitle"></h2><p id="msgBody"></p><div class="decision"><button id="no">Cancelar</button><button id="yes" class="primary">Entendi</button></div></dialog><dialog id="dialog" aria-labelledby="formTitle">
+    <form id="form" novalidate>
       <div class="section-head"><h2 id="formTitle">Novo lançamento</h2><button type="button" id="close" aria-label="Fechar">✕</button></div>
       <label>Tipo<select id="type"><option value="expense">Despesa</option><option value="income">Receita</option></select></label>
       <label>Descrição<input id="description" maxlength="100" required placeholder="Ex.: supermercado"></label>
       <div class="two">
-        <label>Valor (R$)<input id="amount" type="number" min="0.01" step="0.01" required placeholder="0,00"></label>
+        <label>Valor (R$)<input id="amount" inputmode="decimal" type="number" min="0.01" step="0.01" required placeholder="0,00"></label>
         <label>Data<input id="date" type="date" required></label>
       </div>
       <label>Categoria<input id="category" maxlength="60" placeholder="Ex.: alimentação"></label>
-      <div class="actions"><button type="button" id="cancel">Cancelar</button><button class="primary" type="submit">Salvar lançamento</button></div>
+      <p role="alert" id="formError"></p><div class="actions"><button type="button" id="cancel">Cancelar</button><button class="primary" type="submit">Salvar lançamento</button></div>
     </form>
   </dialog>
   <div id="notice" role="status" aria-live="polite"></div>
@@ -267,7 +323,7 @@ async function save(){
     snapshot=next;
     return true;
   }catch{
-    alert('Não foi possível salvar. Verifique o espaço disponível e se outra aba alterou seus dados. Recarregue a página.');
+    info('Não foi possível salvar. Verifique o espaço disponível e se outra aba alterou seus dados. Recarregue a página.');
     return false;
   }finally{busy=false;document.body.inert=false}
 }
@@ -292,7 +348,7 @@ function init(){
   gate.onsubmit=async e=>{
     e.preventDefault();
     if($('enter').disabled)return;
-    if(setup&&pass.value!==repeat.value){error.textContent='As senhas não coincidem.';repeat.focus();return}
+    if(pass.value.length<6){error.textContent='Digite pelo menos 6 caracteres.';pass.focus();return}if(setup&&pass.value!==repeat.value){error.textContent='As senhas não coincidem.';repeat.focus();return}
     $('enter').disabled=true;
     error.textContent='Aguarde…';
     try{
@@ -321,6 +377,93 @@ const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 
 function valid(r){return r&&typeof r.id==='string'&&['income','expense'].includes(r.type)&&typeof r.description==='string'&&r.description.length>0&&r.description.length<=100&&typeof r.category==='string'&&r.category.length<=60&&Number.isSafeInteger(r.cents)&&r.cents>0&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&!Number.isNaN(Date.parse(r.date+'T12:00:00'))}
 
+function info(body,action){
+ const d=$('message');
+ $('msgTitle').textContent=action?'Confirmar ação':'PoupeMais';
+ $('msgBody').textContent=body;
+ $('no').hidden=!action;
+ $('yes').textContent=action||'Entendi';
+ $('yes').classList.toggle('danger',action==='Excluir'||action==='Substituir');
+ d.returnValue='';
+ $('no').onclick=()=>d.close('no');
+ $('yes').onclick=()=>d.close('yes');
+ d.showModal();
+ return new Promise(resolve=>d.addEventListener('close',()=>resolve(d.returnValue==='yes'),{once:true}));
+}
+function setupApp(){
+ const screen=$('screen'), choice=$('choice'), options=$('options');
+ function button(parent,label,click,selected=false){
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=click;
+  if(selected)b.className='selected';parent.append(b);return b
+ }
+ function layer(id){
+  if(screen.open)return;
+  if(id==='resumo'){window.scrollTo(0,0);return}
+  const section=$(id), anchor=document.createComment(id);
+  section.before(anchor);screen.append(section);more.hidden=true;
+  $('screenTitle').textContent=id==='dados'?'Cópia dos seus dados':'Lançamentos';
+  screen.showModal();screen.scrollTop=0;
+  screen.addEventListener('close',()=>{anchor.replaceWith(section);$('launchList').hidden=$('list').querySelectorAll('.entry').length<=3},{once:true})
+ }
+ document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();layer(a.hash.slice(1))});
+ const more=button($('lancamentos'),'Ver todos os lançamentos',()=>layer('lancamentos'));more.id='launchList';
+ const add=button($('lancamentos'),'+ Novo lançamento',()=>$('new').click());add.id='listAdd';add.className='primary';
+ const update=()=>more.hidden=screen.open||$('list').querySelectorAll('.entry').length<=3;
+ new MutationObserver(update).observe($('list'),{childList:true});update();
+ screen.addEventListener('close',update);
+ more.onclick=()=>{more.hidden=true;layer('lancamentos')};
+ const names={month:'Período',date:'Data',filter:'Filtrar lançamentos',type:'Tipo de lançamento'};
+ const months='Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ');
+ const pad=n=>String(n).padStart(2,'0');
+ function sync(){
+  for(const id of Object.keys(names)){
+   const input=$(id),[y,m,d]=input.value.split('-');
+   const label=input.options?input.selectedOptions[0].textContent:id==='month'?months[m-1]+' '+y:[d,m,y].join('/');
+   $(id+'Pick').textContent=label;$(id+'Pick').setAttribute('aria-label',names[id]+', '+label)
+  }
+ }
+ for(const id of Object.keys(names)){
+  const input=$(id);input.hidden=true;
+  const trigger=button(input.parentNode,'',()=>{
+   $('choiceTitle').textContent=names[id];options.replaceChildren();
+   function choose(value){input.value=value;input.dispatchEvent(new Event('change'));sync();choice.close()}
+   if(input.options){
+    for(const item of input.options)button(options,item.textContent,()=>choose(item.value),input.value===item.value)
+   }else{
+    let [y,m]=input.value.split('-').map(Number);
+    const daily=id==='date';
+    function paint(){
+     options.replaceChildren();
+     const row=document.createElement('div');row.className='stepper';options.append(row);
+     function move(n){if(daily){m+=n;if(m>12){m=1;y++}if(m<1){m=12;y--}}else y+=n;paint()}
+     button(row,'‹',()=>move(-1)).setAttribute('aria-label','Anterior');
+     row.append((daily?months[m-1]+' de ':'')+y);
+     button(row,'›',()=>move(1)).setAttribute('aria-label','Próximo');
+     const grid=document.createElement('div');grid.className=daily?'grid days':'grid';options.append(grid);
+     if(daily){
+      for(const c of 'DSTQQSS'){const s=document.createElement('span');s.textContent=c;grid.append(s)}
+      for(let i=0;i<new Date(y,m-1,1).getDay();i++)grid.append(document.createElement('i'))
+     }
+     const count=daily?new Date(y,m,0).getDate():12;
+     for(let i=1;i<=count;i++){
+      const value=String(y).padStart(4,'0')+'-'+pad(daily?m:i)+(daily?'-'+pad(i):'');
+      button(grid,daily?String(i):months[i-1].slice(0,3),()=>choose(value),input.value===value)
+     }
+     button(options,daily?'Hoje':'Mês atual',()=>choose(today().slice(0,daily?10:7)))
+    }
+    paint()
+   }
+   choice.showModal()
+  });
+  trigger.id=id+'Pick';trigger.className='pick';trigger.setAttribute('aria-haspopup','dialog');
+  if(input.parentElement.tagName==='LABEL')input.parentElement.htmlFor=trigger.id
+ }
+ sync();
+ const initial=location.hash.slice(1);
+ if(['dados','lancamentos'].includes(initial))requestAnimationFrame(()=>layer(initial));
+ history.replaceState(null,'','#resumo');markNav();
+ return sync;
+}
 function start(){
 function render(){const rows=records.filter(r=>r.date.slice(0,7)===$('month').value), inc=rows.filter(r=>r.type==='income').reduce((s,r)=>s+r.cents,0), exp=rows.filter(r=>r.type==='expense'&&r.includedInCash!==true).reduce((s,r)=>s+r.cents,0);$('balance').textContent=money.format((inc-exp)/100);$('income').textContent=money.format(inc/100);$('expense').textContent=money.format(exp/100);const prior=rows.filter(r=>r.type==='expense'&&r.includedInCash===true).reduce((s,r)=>s+r.cents,0);
 $('expense').nextElementSibling.textContent=prior?'Já descontado do caixa: '+money.format(prior/100):'Saídas no período';
@@ -329,24 +472,24 @@ $('income').previousElementSibling.textContent=prior?'Caixa e entradas':'Receita
 $('expense').previousElementSibling.textContent=prior?'A descontar':'Despesas';
 drawMonth(rows,$("month").value);
 const shown=rows.filter(r=>$('filter').value==='all'||r.type===$('filter').value).sort((a,b)=>b.date.localeCompare(a.date));$('list').innerHTML=shown.length?shown.map(r=>`<div class="entry"><div><strong>${escapeText(r.description)}</strong><small>${escapeText(r.category||'Sem categoria')}${r.includedInCash===true?' · Já descontado do caixa':''} · ${r.date.split('-').reverse().join('/')}</small></div><span class="value ${r.type}">${r.type==='income'?'+':'−'} ${money.format(r.cents/100)}</span><div class="row-actions"><button data-edit="${escapeText(r.id)}">Editar</button> <button data-delete="${escapeText(r.id)}">Excluir</button></div></div>`).join(''):'<div class="empty">Nenhum lançamento neste período. Adicione o primeiro para começar.</div>'}
-function openForm(r){editing=r?.id||null;$('form').reset();$('formTitle').textContent=r?'Editar lançamento':'Novo lançamento';$('date').value=r?.date||today();$('type').value=r?.type||'expense';$('description').value=r?.description||'';$('category').value=r?.category||'';$('amount').value=r?r.cents/100:'';$('dialog').showModal()}
-$('month').value=today().slice(0,7);$('new').onclick=()=>openForm();$('close').onclick=$('cancel').onclick=()=>$('dialog').close();$('month').onchange=$('filter').onchange=render;
-$('form').onsubmit=async e=>{e.preventDefault();const r={...records.find(item=>item.id===editing),id:editing||crypto.randomUUID(),type:$('type').value,description:$('description').value.trim(),category:$('category').value.trim(),cents:Math.round(Number($('amount').value)*100),date:$('date').value};if(r.type!=='expense'||r.date.slice(0,7)!==records.find(item=>item.id===editing)?.date.slice(0,7))delete r.includedInCash;if(!valid(r)){alert('Confira os dados do lançamento.');return}const before=records.slice();records=editing?records.map(x=>x.id===editing?r:x):[...records,r];if(!(await save())){records=before;return}$('month').value=r.date.slice(0,7);$('dialog').close();render()};
-$('list').onclick=async e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){const r=records.find(x=>x.id===edit);if(r)openForm(r)}if(del&&confirm('Excluir este lançamento?')){const before=records.slice();records=records.filter(x=>x.id!==del);if(!(await save()))records=before;render()}};
+function openForm(r){editing=r?.id||null;$('form').reset();$('formTitle').textContent=r?'Editar lançamento':'Novo lançamento';$('date').value=r?.date||today();$('type').value=r?.type||'expense';$('description').value=r?.description||'';$('category').value=r?.category||'';$('amount').value=r?r.cents/100:'';$('formError').textContent='';sync();$('dialog').showModal()}
+$('month').value=today().slice(0,7);$('new').onclick=()=>openForm();$('close').onclick=$('cancel').onclick=()=>$('dialog').close();$('month').onchange=$('filter').onchange=render;const sync=setupApp();
+$('form').onsubmit=async e=>{e.preventDefault();const r={...records.find(item=>item.id===editing),id:editing||crypto.randomUUID(),type:$('type').value,description:$('description').value.trim(),category:$('category').value.trim(),cents:Math.round(Number($('amount').value)*100),date:$('date').value};if(r.type!=='expense'||r.date.slice(0,7)!==records.find(item=>item.id===editing)?.date.slice(0,7))delete r.includedInCash;if(!valid(r)||!$('amount').validity.valid){$('formError').textContent='Preencha a descrição, a data e um valor positivo com até duas casas decimais.';return}const before=records.slice();records=editing?records.map(x=>x.id===editing?r:x):[...records,r];if(!(await save())){records=before;return}$('month').value=r.date.slice(0,7);$('dialog').close();sync();render()};
+$('list').onclick=async e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){const r=records.find(x=>x.id===edit);if(r)openForm(r)}if(del&&await info('Excluir este lançamento?','Excluir')){const before=records.slice();records=records.filter(x=>x.id!==del);if(!(await save()))records=before;render()}};
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify({format:'poupemais',version:1,records},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='poupemais-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>5000000)throw Error('Arquivo grande demais');const x=JSON.parse(await f.text());if(!['poupemais','poupemais-add'].includes(x.format)||x.version!==1||!Array.isArray(x.records)||!x.records.every(valid)||new Set(x.records.map(r=>r.id)).size!==x.records.length)throw Error('Arquivo inválido');if(x.format==='poupemais-add'){
   const ids=new Set(records.map(r=>r.id));
   const incoming=x.records.filter(r=>!ids.has(r.id));
-  if(!incoming.length)return alert('Todos os itens deste arquivo já foram importados.');
-  if(!confirm('Adicionar '+incoming.length+' lançamentos sem substituir os atuais? Itens digitados manualmente podem se repetir.'))return;
+  if(!incoming.length)return info('Todos os itens deste arquivo já foram importados.');
+  if(!await info('Adicionar '+incoming.length+' lançamentos sem substituir os atuais? Itens digitados manualmente podem se repetir.','Adicionar'))return;
   const old=records;
   records=records.concat(incoming);
   if(!(await save()))records=old;
-  else alert(incoming.length+' lançamentos adicionados.');
+  else info(incoming.length+' lançamentos adicionados.');
   render();
   return;
 }
-if(!confirm('A importação substituirá os lançamentos deste navegador. Continuar?'))return;const before=records;records=x.records;if(!(await save()))records=before;render()}catch(err){alert('Não foi possível importar a cópia: '+err.message)}finally{e.target.value=''}};
+if(!await info('A importação substituirá os lançamentos deste navegador. Continuar?','Substituir'))return;const before=records;records=x.records;if(!(await save()))records=before;render()}catch(err){info('Não foi possível importar a cópia: '+err.message)}finally{e.target.value=''}};
 render();
 
 
